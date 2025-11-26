@@ -1,26 +1,43 @@
 import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
+import { Producto } from './entities/producto.entity';
 
 @Injectable()
 export class ProductoService {
+
+  constructor(
+    @InjectRepository(Producto)
+    private readonly productoRepository: Repository<Producto>,
+  ) {}
+
+  queryBuilder(alias:string){
+    return this.productoRepository.createQueryBuilder(alias);
+  }
+
   create(createProductoDto: CreateProductoDto) {
-    return 'This action adds a new producto';
+    return this.productoRepository.save(createProductoDto);
   }
 
   findAll() {
-    return `This action returns all producto`;
+    return this.productoRepository.find();
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} producto`;
-  }
-
+    return this.productoRepository.findOne({ 
+      where:{
+        id:id
+      }
+  });
+}
   update(id: number, updateProductoDto: UpdateProductoDto) {
-    return `This action updates a #${id} producto`;
+    return this.productoRepository.update(id, updateProductoDto);
   }
 
   remove(id: number) {
-    return `This action removes a #${id} producto`;
+    return this.productoRepository.delete(id);
   }
 }
+

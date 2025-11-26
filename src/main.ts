@@ -11,6 +11,7 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe());
 
   const confi = new DocumentBuilder()
+  .addBearerAuth()
   .setTitle('Cats example')
   .setDescription('The cats API description')
   .setVersion('1.0')
